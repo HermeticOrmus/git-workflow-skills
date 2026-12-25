@@ -1,0 +1,12 @@
+{
+  "name": "git-workflow",
+  "description": "A git workflow for reviewable changes: start from fresh main, branch with intent, commit in logical units, write conventional-commit messages, push, and open a reviewable PR.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/git-workflow-skills",
+  "repository": "https://github.com/HermeticOrmus/git-workflow-skills",
+  "license": "MIT",
+  "keywords": ["git", "workflow", "conventional-commits", "pull-request", "skills"]
+}

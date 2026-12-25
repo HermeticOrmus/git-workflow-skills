@@ -1,0 +1,15 @@
+{
+  "name": "git-workflow-skills",
+  "description": "One plugin: the git-workflow skill for Claude Code.",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "git-workflow",
+      "source": "./",
+      "description": "A git workflow for reviewable changes: start from fresh main, branch with intent, commit in logical units, write conventional-commit messages, push, and open a reviewable PR."
+    }
+  ]
+}
