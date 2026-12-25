@@ -19,6 +19,8 @@
 
 A single `CLAUDE.md` that walks any change through a git workflow built for review: start from fresh `main`, branch, commit in logical units, write conventional-commit messages, push, and open a pull request a reviewer can actually read.
 
+One line installs it as a Claude Code plugin: see [Install](#install).
+
 ## The problem
 
 Sloppy git history is unreviewable and unrevertable.
@@ -43,7 +45,51 @@ Full content: [`CLAUDE.md`](CLAUDE.md). Worked walkthroughs: [`EXAMPLES.md`](EXA
 
 ## Install
 
-### As a project CLAUDE.md
+### One line, as a Claude Code plugin
+
+```bash
+claude plugin install git-workflow --marketplace HermeticOrmus/git-workflow-skills
+```
+
+This adds the repo as a marketplace named `git-workflow-skills` and installs its one plugin, `git-workflow`. The plugin carries the one skill of [`skills/`](skills/git-workflow/); Claude Code lists it as `git-workflow:git-workflow`. The one-step form needs Claude Code 2.1.275 or later. To see what was installed:
+
+```bash
+claude plugin details git-workflow
+```
+
+The same in two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/git-workflow-skills
+claude plugin install git-workflow@git-workflow-skills
+```
+
+To take it out again:
+
+```bash
+claude plugin uninstall git-workflow@git-workflow-skills
+claude plugin marketplace remove git-workflow-skills
+```
+
+### One line, with the `skills` CLI
+
+The [`skills`](https://skills.sh/docs) CLI of the open agent skills ecosystem puts the skill into the current project, under `.agents/skills/`, with a link for Claude Code under `.claude/skills/`:
+
+```bash
+npx skills add HermeticOrmus/git-workflow-skills
+```
+
+To list the skills of the repo without installing anything:
+
+```bash
+npx skills add HermeticOrmus/git-workflow-skills --list
+```
+
+### By hand
+
+The fallback when you want no plugin and no CLI.
+
+#### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
 
@@ -51,23 +97,30 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/git-workflow-skills/main/CLAUDE.md
 ```
 
-### As a Claude Code skill
+#### As a Claude Code skill
 
-The same content is packaged as a skill under [`skills/git-workflow/`](skills/git-workflow/) for `~/.claude/skills/`. Copy or symlink the folder into your skills directory; see the `SKILL.md` inside.
+The same content is packaged as a skill under [`skills/git-workflow/`](skills/git-workflow/). Copy the folder into your personal skills directory:
 
-### As a `/git-workflow` slash command
+```bash
+git clone https://github.com/HermeticOrmus/git-workflow-skills
+mkdir -p ~/.claude/skills
+cp -r git-workflow-skills/skills/git-workflow ~/.claude/skills/
+```
+
+#### As a `/git-workflow` slash command
 
 Save [`CLAUDE.md`](CLAUDE.md) as `~/.claude/commands/git-workflow.md` to invoke the workflow on demand with `/git-workflow` in any Claude Code session.
 
 ```bash
+mkdir -p ~/.claude/commands
 curl -o ~/.claude/commands/git-workflow.md https://raw.githubusercontent.com/HermeticOrmus/git-workflow-skills/main/CLAUDE.md
 ```
 
-### In Cursor
+#### In Cursor
 
 See [`CURSOR.md`](CURSOR.md) for the Cursor-rule equivalent at [`.cursor/rules/git-workflow.mdc`](.cursor/rules/git-workflow.mdc). The rule is committed with `alwaysApply: false`, so it loads when the work is git-related rather than on every turn.
 
-### In other AI coding tools
+#### In other AI coding tools
 
 If your tool reads a single instruction file at the project root, copy `CLAUDE.md` to whatever name your tool expects (`AGENTS.md`, `INSTRUCTIONS.md`, etc.).
 
